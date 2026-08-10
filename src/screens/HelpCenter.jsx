@@ -43,29 +43,7 @@ const HelpCenter = () => {
                     style={styles.searchBar}
                 />
             </View>
-            <View style={styles.sectionContainer}>
-                {/* <View style={styles.btnContainer}>
-                    <Button
-                    varient={help ==="FAQ" ? "primary" : "secondary"}
-                    text={'FAQ'}
-                    onPress={() => {
-                        setHelp("FAQ")}}
-                    textStyle={styles.btnText}
-                />
-                </View>
-                <View style={styles.btnContainer}>
-                    <Button
-                    varient={help ==="ContactUs" ? "primary" : "secondary"}
-                    text={'Contact Us'}
-                    onPress={() => setHelp("ContactUs")}
-                    textStyle={styles.btnText}
-                />
-                </View> */}
-            </View>
-            {/* <View style={styles.contentContainer}>
-                {help==="FAQ" ? <FAQ /> : <ContactUs />}
-                        
-            </View> */}
+            
             <TabSwitcher
                 tabs={helpTabs}
                 activeTab={help}
@@ -84,6 +62,7 @@ const HelpCenter = () => {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
+        backgroundColor:Colors.screenBackground
     },
 
     header: {
@@ -112,8 +91,8 @@ const styles = StyleSheet.create({
     },
     sectionContainer: {
         flexDirection: 'row',
-        marginTop: verticalScale(10),
-        paddingHorizontal: scale(20),
+        marginTop: Spacing.v10,
+        paddingHorizontal: Spacing.xl,
         gap: verticalScale(16),
     },
     btnContainer: {

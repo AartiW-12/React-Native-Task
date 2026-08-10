@@ -5,6 +5,7 @@ import { moderateScale, scale, verticalScale } from 'react-native-size-matters'
 import { useNavigation } from '@react-navigation/native'
 import Colors from '../components/style/Colors'
 import Fonts from '../components/style/Fonts'
+import Spacing from '../components/style/Spacing'
 
 function Register() {
 
@@ -73,7 +74,7 @@ const styles = StyleSheet.create({
   },
 
   subTitle: {
-    marginTop: verticalScale(10),
+    marginTop: Spacing.v10,
     fontFamily: Fonts.semiBold,
     fontSize: moderateScale(12),
     color: Colors.primary,

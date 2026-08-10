@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
         flex: 1,
         backgroundColor: Colors.white,
         marginTop: verticalScale(-18),
-        paddingHorizontal: scale(22),
+        paddingHorizontal: Spacing.xl,
         paddingTop: verticalScale(22),
     },
     doctorRow: {
@@ -246,7 +246,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        marginBottom: verticalScale(10),
+        marginBottom: Spacing.v10,
     },
 
     label: {
@@ -276,7 +276,7 @@ const styles = StyleSheet.create({
     },
     button: {
         height: Spacing.h42,
-        borderRadius: moderateScale(24),
+        borderRadius: Spacing.mxxl,
     },
 });
 

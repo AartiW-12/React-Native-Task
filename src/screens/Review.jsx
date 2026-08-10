@@ -178,7 +178,7 @@ const styles = StyleSheet.create({
 
     infoRow: {
         flexDirection: 'row',
-        marginTop: verticalScale(10),
+        marginTop: Spacing.v10,
         marginBottom: Spacing.vxl,
     },
 
@@ -189,7 +189,7 @@ const styles = StyleSheet.create({
         backgroundColor: Colors.socialButtonBackground,
         paddingHorizontal: scale(10),
         paddingVertical: verticalScale(6),
-        borderRadius: moderateScale(18),
+        borderRadius: Spacing.mlg,
         marginHorizontal: scale(6),
         elevation: 2,
     },
@@ -197,7 +197,7 @@ const styles = StyleSheet.create({
     reviewInput: {
         height: verticalScale(160),
         backgroundColor: Colors.inputBackground,
-        borderRadius: moderateScale(18),
+        borderRadius: Spacing.mlg,
     },
 
     button: {

@@ -1,30 +1,34 @@
 import React, { useState } from 'react';
-import {
-    View,
-    Text,
-    StyleSheet,
-    Switch,
-} from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import {
-    moderateScale,
-    scale,
-    verticalScale,
-} from 'react-native-size-matters';
 
 import Header from '../components/header/Header';
 import Colors from '../components/style/Colors';
 import Fonts from '../components/style/Fonts';
+import Spacing from '../components/style/Spacing';
+import FontSizes from '../components/style/FontSize';
 
 const NotificationSettings = () => {
     const [generalNotification, setGeneralNotification] = useState(true);
-    const [Sound, setSound] = useState(true);
+    const [sound, setSound] = useState(true);
     const [soundCall, setSoundCall] = useState(true)
     const [Vibrate, setVibrate] = useState(false);
     const [SpecialOffers, setSpecialOffers] = useState(true);
     const [payments, setPayments] = useState(false)
     const [PromoDiscount, setPromoDiscount] = useState(false);
     const [cashback, setCashback] = useState(true)
+
+    const CustomSwitch = ({ value, onChange }) => { 
+        return ( 
+        <TouchableOpacity
+            onPress={() => onChange(!value)} 
+            style={[ styles.switch, value && styles.switchActive, ]} 
+        > 
+            <View 
+                style={[ styles.switchThumb, value && styles.switchThumbActive, ]} 
+            /> 
+        </TouchableOpacity> ); 
+        };
 
     return (
         <SafeAreaView style={styles.container}>
@@ -36,15 +40,9 @@ const NotificationSettings = () => {
                     <Text style={styles.title}>General Notification</Text>
 
                     <View style={styles.switchContainer}>
-                        <Switch
-                            value={generalNotification}
-                            onValueChange={setGeneralNotification}
-                            trackColor={{
-                                false: Colors.white,
-                                true: Colors.primary,
-                            }}
-                            thumbColor={Colors.white}
-                            ios_backgroundColor={Colors.white}
+                        <CustomSwitch 
+                            value={generalNotification} 
+                            onChange={setGeneralNotification} 
                         />
                     </View>
                 </View>
@@ -53,15 +51,9 @@ const NotificationSettings = () => {
                     <Text style={styles.title}>Sound</Text>
 
                     <View style={styles.switchContainer}>
-                        <Switch
-                            value={Sound}
-                            onValueChange={setSound}
-                            trackColor={{
-                                false: Colors.white,
-                                true: Colors.primary,
-                            }}
-                            thumbColor={Colors.white}
-                            ios_backgroundColor={Colors.white}
+                        <CustomSwitch 
+                            value={sound} 
+                            onChange={setSound} 
                         />
                     </View>
                 </View>
@@ -70,15 +62,9 @@ const NotificationSettings = () => {
                     <Text style={styles.title}>Sound Call</Text>
 
                     <View style={styles.switchContainer}>
-                        <Switch
-                            value={soundCall}
-                            onValueChange={setSoundCall}
-                            trackColor={{
-                                false: Colors.white,
-                                true: Colors.primary,
-                            }}
-                            thumbColor={Colors.white}
-                            ios_backgroundColor={Colors.white}
+                        <CustomSwitch 
+                            value={soundCall} 
+                            onChange={setSoundCall} 
                         />
                     </View>
                 </View>
@@ -87,15 +73,9 @@ const NotificationSettings = () => {
                     <Text style={styles.title}>Vibrate</Text>
 
                     <View style={styles.switchContainer}>
-                        <Switch
-                            value={Vibrate}
-                            onValueChange={setVibrate}
-                            trackColor={{
-                                false: Colors.white,
-                                true: Colors.primary,
-                            }}
-                            thumbColor={Colors.white}
-                            ios_backgroundColor={Colors.white}
+                        <CustomSwitch 
+                            value={Vibrate} 
+                            onChange={setVibrate} 
                         />
                     </View>
                 </View>
@@ -104,15 +84,9 @@ const NotificationSettings = () => {
                     <Text style={styles.title}>Special Offers</Text>
 
                     <View style={styles.switchContainer}>
-                        <Switch
-                            value={SpecialOffers}
-                            onValueChange={setSpecialOffers}
-                            trackColor={{
-                                false: Colors.white,
-                                true: Colors.primary,
-                            }}
-                            thumbColor={Colors.white}
-                            ios_backgroundColor={Colors.white}
+                        <CustomSwitch 
+                            value={SpecialOffers} 
+                            onChange={setSpecialOffers} 
                         />
                     </View>
                 </View>
@@ -121,15 +95,9 @@ const NotificationSettings = () => {
                     <Text style={styles.title}>Payments</Text>
 
                     <View style={styles.switchContainer}>
-                        <Switch
-                            value={payments}
-                            onValueChange={setPayments}
-                            trackColor={{
-                                false: Colors.white,
-                                true: Colors.primary,
-                            }}
-                            thumbColor={Colors.white}
-                            ios_backgroundColor={Colors.white}
+                        <CustomSwitch 
+                            value={payments} 
+                            onChange={setPayments} 
                         />
                     </View>
                 </View>
@@ -137,15 +105,9 @@ const NotificationSettings = () => {
                     <Text style={styles.title}>Promo and Discount</Text>
 
                     <View style={styles.switchContainer}>
-                        <Switch
-                            value={PromoDiscount}
-                            onValueChange={setPromoDiscount}
-                            trackColor={{
-                                false: Colors.white,
-                                true: Colors.primary,
-                            }}
-                            thumbColor={Colors.white}
-                            ios_backgroundColor={Colors.white}
+                        <CustomSwitch 
+                            value={PromoDiscount} 
+                            onChange={setPromoDiscount} 
                         />
                     </View>
                 </View>
@@ -153,15 +115,9 @@ const NotificationSettings = () => {
                     <Text style={styles.title}>Cashback</Text>
 
                     <View style={styles.switchContainer}>
-                        <Switch
-                            value={cashback}
-                            onValueChange={setCashback}
-                            trackColor={{
-                                false: Colors.white,
-                                true: Colors.primary,
-                            }}
-                            thumbColor={Colors.white}
-                            ios_backgroundColor={Colors.white}
+                        <CustomSwitch 
+                            value={cashback} 
+                            onChange={setCashback} 
                         />
                     </View>
                 </View>
@@ -177,30 +133,56 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: Colors.screenBackground,
-        paddingHorizontal: scale(22),
+        paddingHorizontal: Spacing.xl,
     },
 
     list: {
-        marginTop: verticalScale(30),
+        marginTop: Spacing.vxxxl,
     },
 
     optionContainer: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        marginBottom: verticalScale(28),
+        marginBottom: Spacing.vxxxl,
     },
 
     title: {
-        fontSize: moderateScale(20),
+        fontSize: FontSizes.xxl,
         fontFamily: Fonts.regular,
         color: Colors.black,
     },
 
     switchContainer: {
         transform: [
-            { scaleX: 1.3 },
-            { scaleY: 1.3 },
+            { scaleX: Spacing.onePthree },
+            { scaleY: Spacing.onePthree },
         ],
+    },
+    switch: { 
+        width: Spacing.w38, 
+        height: Spacing.vxl, 
+        borderRadius: Spacing.vxl, 
+        backgroundColor: Colors.white, 
+        justifyContent: 'center', 
+        paddingHorizontal: Spacing.pdHz2, 
+        borderWidth: Spacing.bw0p5, 
+        borderColor: Colors.primary, 
+    },
+    switchActive: { 
+        backgroundColor: Colors.primary, 
+        borderColor: Colors.primary, 
+    }, 
+
+    switchThumb: { 
+        width: Spacing.lg, 
+        height: Spacing.lg, 
+        borderRadius: Spacing.msm, 
+        backgroundColor: Colors.primary, 
+        alignSelf: 'flex-start', 
+    }, 
+    switchThumbActive: { 
+        backgroundColor: Colors.white, 
+        alignSelf: 'flex-end', 
     },
 });

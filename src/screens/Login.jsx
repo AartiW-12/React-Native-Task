@@ -64,13 +64,17 @@ function Login({ navigation }) {
         style={CommonStyles.flex1}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
-        {/* <ScrollView>
-        </ScrollView> */}
+        <ScrollView
+          contentContainerStyle={styles.scrollContainer}
+                    showsVerticalScrollIndicator={false}
+                    keyboardShouldPersistTaps='handled'
+        >
+        
         <View style={styles.container}>
           <Header text={Strings.login} />
-          <Text style={styles.header2}>Welcome</Text>
+          <Text style={styles.header2}>{Strings.welcome}</Text>
           <Text style={styles.text}>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. </Text>
-          <Text style={styles.label}>Email or Mobile Number</Text>
+          <Text style={styles.label}>{Strings.loginCredentials}</Text>
           <Input
             placeholder={Strings.emailPlaceholder}
             value={inputValue}
@@ -108,7 +112,7 @@ function Login({ navigation }) {
               </Pressable>
             ))}
           </View>
-          <Text style={styles.footer}>Don’t have an account? {' '}
+          <Text style={styles.footer}>{Strings.accountNotFound+' '}
             <Text
               style={styles.link}
               onPress={() => navigation.navigate("SignUp")}
@@ -117,6 +121,7 @@ function Login({ navigation }) {
             </Text>
           </Text>
         </View>
+        </ScrollView>
       </KeyboardAvoidingView>
 
     </SafeAreaView>
@@ -127,17 +132,20 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.screenBackground,
-    paddingTop: verticalScale(20),
-    paddingHorizontal: scale(20),
+    paddingHorizontal: Spacing.xl,
   },
-
+  scrollContainer: {
+        flexGrow: 1,
+        paddingBottom: Spacing.vspb30,
+        backgroundColor: Colors.screenBackground,
+    },
   header2: {
     fontFamily: Fonts.semiBold,
     fontSize: FontSizes.title,
     fontWeight: '600',
     color: Colors.primary,
     alignSelf: 'flex-start',
-    marginTop: verticalScale(10),
+    marginTop: Spacing.v10,
   },
 
   text: {
@@ -147,7 +155,7 @@ const styles = StyleSheet.create({
     fontSize: moderateScale(12),
     fontWeight: '300',
     fontFamily: Fonts.regular,
-    marginTop: verticalScale(10),
+    marginTop: Spacing.v10,
     lineHeight:Spacing.mlg,
   },
 
@@ -204,7 +212,7 @@ const styles = StyleSheet.create({
   },
 
   footer: {
-    marginTop: verticalScale(30),
+    marginTop: Spacing.vxxxl,
     textAlign: 'center',
     fontSize: moderateScale(12),
     fontFamily: Fonts.regular,

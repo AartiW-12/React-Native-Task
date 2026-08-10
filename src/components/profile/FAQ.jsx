@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
     stateContainer: {
         flexDirection: 'row',
         justifyContent: 'space-between',
-        paddingHorizontal: scale(20),
+        paddingHorizontal: Spacing.xl,
         marginBottom: Spacing.vxl,
     },
 

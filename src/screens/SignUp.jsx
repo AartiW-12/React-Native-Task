@@ -29,28 +29,24 @@ function SignUp({ navigation }) {
 
     const dispatch = useDispatch()
 
-    // sign up function 
     const handleSignUp = async () => {
-    // Full Name
     if (!name.trim()) {
         showSnackbar({ msg: Strings.fullNameValidation });
         return;
     }
 
-    // Email
     if (!email.trim()) {
         showSnackbar({ msg: Strings.emailValidation });
         return;
     }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
     if (!emailRegex.test(email.trim())) {
         showSnackbar({ msg: Strings.validEmail });
         return;
     }
 
-    // Password
     if (!password.trim()) {
         showSnackbar({ msg: Strings.enterPassword });
         return;
@@ -60,21 +56,15 @@ function SignUp({ navigation }) {
         showSnackbar({ msg: Strings.passwordLength });
         return;
     }
-
-    // Mobile Number
     if (!mobileNumber.trim()) {
         showSnackbar({ msg: Strings.mobileNum });
         return;
     }
 
-    const mobileRegex = /^[6-9]\d{9}$/;
-
-    if (!mobileRegex.test(mobileNumber)) {
+    if (mobileNumber.trim().length !== 10) {
         showSnackbar({ msg: Strings.validMobNumber });
         return;
     }
-
-    // Date of Birth
     if (!dob.trim()) {
         showSnackbar({ msg: Strings.enterDob });
         return;
@@ -226,7 +216,7 @@ const styles = StyleSheet.create({
     },
 
     signUpSection: {
-        marginTop: verticalScale(30)
+        marginTop: Spacing.vxxxl
     },
 
     label: {
@@ -235,7 +225,7 @@ const styles = StyleSheet.create({
         fontWeight: '500',
         color: Colors.black,
         marginBottom: verticalScale(5),
-        marginTop: verticalScale(10),
+        marginTop: Spacing.v10,
     },
 
     inputBox: {
@@ -246,9 +236,9 @@ const styles = StyleSheet.create({
     },
 
     textContainer: {
-        marginTop: verticalScale(10),
+        marginTop: Spacing.v10,
         alignItems: 'center',
-        paddingHorizontal: scale(20),
+        paddingHorizontal: Spacing.xl,
     },
 
     terms: {
@@ -296,7 +286,7 @@ const styles = StyleSheet.create({
     },
 
     footer: {
-        marginTop: verticalScale(30),
+        marginTop: Spacing.vxxxl,
         textAlign: 'center',
         fontSize: moderateScale(12),
         fontFamily: Fonts.regular,

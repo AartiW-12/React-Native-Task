@@ -408,7 +408,7 @@ const styles = StyleSheet.create({
     },
     infoContainer: {
         flex: 1,
-        paddingHorizontal: scale(22),
+        paddingHorizontal: Spacing.xl,
         paddingTop: 0,
     },
 
@@ -473,7 +473,7 @@ const styles = StyleSheet.create({
         fontSize: FontSizes.sm,
     },
     nameContainer: {
-        marginTop: verticalScale(10),
+        marginTop: Spacing.v10,
         backgroundColor: Colors.white,
         borderRadius: Spacing.mxl,
         paddingVertical: verticalScale(2),
@@ -616,7 +616,7 @@ const styles = StyleSheet.create({
 
     weekDay: {
         width: Spacing.xxxl,
-        height: scale(22),
+        height: Spacing.xxl,
         borderRadius: moderateScale(12),
         backgroundColor: Colors.primary,
         justifyContent: "center",

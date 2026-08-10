@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         flexDirection: 'row',
         backgroundColor: Colors.socialButtonBackground,
-        borderRadius: moderateScale(18),
+        borderRadius: Spacing.mlg,
         marginBottom: verticalScale(14),
         marginTop: verticalScale(20),
         alignItems: 'center',
@@ -214,7 +214,7 @@ const styles = StyleSheet.create({
         borderRadius: moderateScale(12),
         paddingHorizontal: scale(8),
         paddingVertical: verticalScale(2),
-        marginRight: scale(8),
+        marginRight: Spacing.sm,
         flexDirection: 'row',
         alignItems: 'center',
     },
@@ -231,13 +231,13 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     circleButton: {
-        width: scale(22),
-        height: scale(22),
-        borderRadius: scale(11),
+        width: Spacing.xxl,
+        height: Spacing.xxl,
+        borderRadius: Spacing.mmd,
         backgroundColor: Colors.white,
         justifyContent: 'center',
         alignItems: 'center',
-        marginLeft: scale(8),
+        marginLeft: Spacing.sm,
     },
     question: {
         color: Colors.primary
@@ -265,12 +265,12 @@ const styles = StyleSheet.create({
         fontFamily: Fonts.regular,
         fontSize: FontSizes.sm,
         color: Colors.black,
-        marginBottom: verticalScale(10),
+        marginBottom: Spacing.v10,
     },
 
     dateChip: {
         backgroundColor: Colors.primary,
-        borderRadius: moderateScale(18),
+        borderRadius: Spacing.mlg,
         paddingHorizontal: scale(10),
         paddingVertical: verticalScale(2),
         alignSelf: 'flex-start',
@@ -318,7 +318,7 @@ const styles = StyleSheet.create({
     detailRow: {
         flexDirection: 'row',
         justifyContent: 'space-between',
-        marginBottom: verticalScale(10),
+        marginBottom: Spacing.v10,
     },
 
     detailLabel: {
@@ -339,7 +339,7 @@ const styles = StyleSheet.create({
     },
 
     problemText: {
-        marginTop: verticalScale(10),
+        marginTop: Spacing.v10,
         color: Colors.black,
         fontFamily: Fonts.regular,
         fontSize: FontSizes.sm,

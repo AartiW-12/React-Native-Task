@@ -21,6 +21,9 @@ const Strings = {
     doctorsReviewErrorMessage : 'Failed To Add Review',
     appointmentBookingFailed: "Failed to book appointment",
     accountCreated : "Account Created Successfully",
+    welcome : 'Welcome',
+    loginCredentials:"Email or Mobile Number",
+    accountNotFound : 'Don’t have an account?',
 
 
     // Error or loading related texts
@@ -40,6 +43,7 @@ const Strings = {
     mobileNum :"Please enter your mobile number",
     validMobNumber : "Please enter a valid mobile number",
     enterDob:"Please enter your date of birth",
+    noUserFound : "User Not Found",
 
 
     //button text

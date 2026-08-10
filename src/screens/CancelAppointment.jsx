@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, KeyboardAvoidingView, ScrollView, Platform, } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { scale, verticalScale, moderateScale, } from 'react-native-size-matters';
 
 import Header from '../components/header/Header';
 import Button from '../components/button/Button';
@@ -193,39 +192,39 @@ const styles = StyleSheet.create({
 
   radioInner: {
     width: Spacing.w10,
-    height: scale(10),
-    borderRadius: scale(5),
+    height: Spacing.w10,
+    borderRadius: Spacing.br10,
     backgroundColor: Colors.primary,
   },
 
   optionText: {
-    marginLeft: scale(12),
+    marginLeft: Spacing.md,
     fontSize: FontSizes.md,
     fontFamily: Fonts.regular,
     color: Colors.black,
   },
 
   reasonLabel: {
-    marginTop: verticalScale(10),
-    marginBottom: verticalScale(10),
+    marginTop: Spacing.v10,
+    marginBottom: Spacing.v10,
     color: Colors.primary,
     fontFamily: Fonts.regular,
     fontSize: FontSizes.sm,
   },
 
   reasonInput: {
-    height: verticalScale(120),
-    width: '95%',
+    height: Spacing.h120,
+    width: Spacing.w95,
     backgroundColor: Colors.inputBackground,
-    borderRadius: moderateScale(18),
+    borderRadius: Spacing.mlg,
     textAlignVertical: 'top',
-    paddingTop: verticalScale(10),
+    paddingTop: Spacing.v10,
   },
 
   button: {
-    minWidth: scale(180),
-    marginTop: verticalScale(35),
-    height: verticalScale(38),
-    borderRadius: moderateScale(24),
+    minWidth: Spacing.w180,
+    marginTop: Spacing.vxxxl,
+    height: Spacing.vxxxl,
+    borderRadius: Spacing.mxxl,
   },
 });

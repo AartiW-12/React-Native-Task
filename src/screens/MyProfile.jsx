@@ -220,7 +220,7 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: Colors.screenBackground,
-        paddingHorizontal: scale(22),
+        paddingHorizontal: Spacing.xl,
     },
     profileImage: {
         width: scale(88),
@@ -237,7 +237,7 @@ const styles = StyleSheet.create({
         color: Colors.black,
     },
     list: {
-        marginTop: verticalScale(30),
+        marginTop: Spacing.vxxxl,
     },
     optionContainer: {
         height: verticalScale(30),
@@ -274,7 +274,7 @@ const styles = StyleSheet.create({
     logoutModal: {
         backgroundColor: Colors.white,
         borderRadius:Spacing.mxxxl,
-        paddingHorizontal: scale(20),
+        paddingHorizontal: Spacing.xl,
         paddingVertical: verticalScale(20),
         alignItems: 'center',
 
@@ -289,7 +289,7 @@ const styles = StyleSheet.create({
 
 
     logoutText: {
-        marginTop: verticalScale(10),
+        marginTop: Spacing.v10,
         fontFamily: Fonts.regular,
         fontSize: moderateScale(12),
         color: Colors.black,

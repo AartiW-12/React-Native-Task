@@ -12,6 +12,7 @@ import {
 import Colors from '../style/Colors';
 import FontSizes from '../style/FontSize';
 import Spacing from '../style/Spacing';
+import Fonts from '../style/Fonts';
 
 function SearchBar({
   placeholder = '',
@@ -56,12 +57,13 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.socialButtonBackground,
     paddingHorizontal: scale(5),
     height: moderateScale(46),
+    fontFamily:Fonts.regular,
   },
 
   searchBar: {
     flex: 1,
     fontSize: FontSizes.lg,
-    marginLeft:scale(10)
+    marginLeft:scale(10),
   },
 
   icon: {

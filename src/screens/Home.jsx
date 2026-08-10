@@ -27,8 +27,6 @@ import { fetchAppointments } from '../redux/appointment/appointmentSlice';
 // import doctorsList from '../components/doctor/doctorsList'
 function Home() {
 
-
-
     const [search, setSearch] = useState("")
     const [showFav, setShowFav] = useState(false)
     const [refreshing, setrefreshing] = useState(false)
@@ -41,7 +39,7 @@ function Home() {
 
     const { doctors, loading, error } = useSelector(state => state.doctors)
     const { user } = useSelector(state => state.auth)
-    const {appointments} = useSelector(state => state.appointments)
+    const { appointments } = useSelector(state => state.appointments)
 
     const userAppointments = useMemo(() => {
         if (!user) return [];
@@ -66,16 +64,16 @@ function Home() {
     }, [])
 
     const appointmentsWithDoctor = useMemo(() => {
-    return userAppointments
-        .filter(item => item.status === "upcoming")
-        .map(item => ({
-            ...item,
-            doctor: doctors.find(
-                doc => String(doc.id) === String(item.doctorId)
-            ),
-        }))
-        .sort((a, b) => new Date(a.date) - new Date(b.date));
-}, [userAppointments, doctors]);
+        return userAppointments
+            .filter(item => item.status === "upcoming")
+            .map(item => ({
+                ...item,
+                doctor: doctors.find(
+                    doc => String(doc.id) === String(item.doctorId)
+                ),
+            }))
+            .sort((a, b) => new Date(a.date) - new Date(b.date));
+    }, [userAppointments, doctors]);
 
 
     const appointmentsByDate = useMemo(() => {
@@ -482,7 +480,7 @@ const styles = StyleSheet.create({
         marginHorizontal: Spacing.xl,
         flexDirection: 'row',
         backgroundColor: Colors.socialButtonBackground,
-        borderRadius: moderateScale(18),
+        borderRadius: Spacing.mlg,
         marginBottom: verticalScale(14),
         alignItems: 'center',
     },
@@ -529,7 +527,7 @@ const styles = StyleSheet.create({
         borderRadius: moderateScale(12),
         paddingHorizontal: scale(8),
         paddingVertical: verticalScale(2),
-        marginRight: scale(8),
+        marginRight: Spacing.sm,
         flexDirection: 'row',
         alignItems: 'center',
     },
@@ -546,13 +544,13 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     circleButton: {
-        width: scale(22),
-        height: scale(22),
-        borderRadius: scale(11),
+        width: Spacing.xxl,
+        height: Spacing.xxl,
+        borderRadius: Spacing.mmd,
         backgroundColor: Colors.white,
         justifyContent: 'center',
         alignItems: 'center',
-        marginLeft: scale(8),
+        marginLeft: Spacing.sm,
     },
     question: {
         color: Colors.primary
@@ -566,7 +564,7 @@ const styles = StyleSheet.create({
         alignSelf: 'stretch',
         backgroundColor: Colors.socialButtonBackground,
         paddingVertical: verticalScale(10),
-        marginBottom: verticalScale(10)
+        marginBottom: Spacing.v10
     },
     calendarList: {
         paddingHorizontal: scale(18),
@@ -644,7 +642,7 @@ const styles = StyleSheet.create({
     viewAllContainer: {
         alignSelf: "flex-end",
         paddingHorizontal: scale(30),
-        paddingTop: verticalScale(10)
+        paddingTop: Spacing.v10
     },
     viewAll: {
         color: Colors.primary,

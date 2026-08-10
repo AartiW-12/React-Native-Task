@@ -527,7 +527,7 @@ const styles = StyleSheet.create({
     },
     timeSection: {
         paddingVertical: verticalScale(10),
-        paddingHorizontal: scale(20)
+        paddingHorizontal: Spacing.xl
     },
     availableTimeTitle: {
         fontSize: FontSizes.md,
@@ -543,7 +543,7 @@ const styles = StyleSheet.create({
     timeSlot: {
         width: scale(58),
         height: verticalScale(30),
-        borderRadius: moderateScale(18),
+        borderRadius: Spacing.mlg,
         backgroundColor: Colors.socialButtonBackground,
         justifyContent: 'center',
         alignItems: 'center',
@@ -621,7 +621,7 @@ const styles = StyleSheet.create({
         marginBottom: Spacing.vxl,
     },
     optionButton: {
-        paddingHorizontal: scale(2),
+        paddingHorizontal: Spacing.pdHz2,
         height: verticalScale(20),
         width: scale(70),
         borderRadius: moderateScale(15),
@@ -645,7 +645,7 @@ const styles = StyleSheet.create({
 
     problemInput: {
         height: Spacing.h60,
-        paddingTop: verticalScale(10),
+        paddingTop: Spacing.v10,
     },
     inputLabel: {
         marginBottom: verticalScale(8),

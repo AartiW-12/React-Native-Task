@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 
 import { View, Text, TouchableOpacity, SectionList, StyleSheet, } from 'react-native';
 
@@ -19,97 +19,128 @@ import Spacing from '../components/style/Spacing';
 
 
 // Data
-
-const notificationSections = [
+const notificationData = [
   {
-    title: 'Today',
-    data: [
-      {
-        id: '1',
-        title: 'Scheduled Appointment',
-        description:
-          'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
-        time: '2 M',
-        icon: CalenderIcon,
-        highlighted: false,
-      },
-      {
-        id: '2',
-        title: 'Scheduled Change',
-        description:
-          'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
-        time: '2 H',
-        icon: CalenderIcon,
-        highlighted: true,
-      },
-      {
-        id: '3',
-        title: 'Medical Notes',
-        description:
-          'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
-        time: '3 H',
-        icon: NotesIcon,
-        highlighted: false,
-      },
-      {
-        id: '6',
-        title: 'Prescription Reminder',
-        description:
-          'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
-        time: '5 H',
-        icon: NotesIcon,
-        highlighted: false,
-      },
-    ],
+    id: '1',
+    title: 'Scheduled Appointment',
+    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
+    time: '2 M',
+    icon: CalenderIcon,
+    highlighted: false,
+    date: '2026-08-10',
   },
   {
-    title: 'Yesterday',
-    data: [
-      {
-        id: '4',
-        title: 'Scheduled Appointment',
-        description:
-          'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-        time: '1 D',
-        icon: CalenderIcon,
-        highlighted: false,
-      },
-      {
-        id: '7',
-        title: 'Lab Report Available',
-        description:
-          'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-        time: '1 D',
-        icon: HistoryIcon,
-        highlighted: true,
-      },
-    ],
+    id: '2',
+    title: 'Scheduled Change',
+    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
+    time: '2 H',
+    icon: CalenderIcon,
+    highlighted: true,
+    date: '2026-08-10',
   },
   {
-    title: '15 April',
-    data: [
-      {
-        id: '5',
-        title: 'Medical History Update',
-        description:
-          'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-        time: '5 D',
-        icon: HistoryIcon,
-        highlighted: false,
-      },
-      {
-        id: '8',
-        title: 'Follow-up Reminder',
-        description:
-          'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-        time: '5 D',
-        icon: CalenderIcon,
-        highlighted: false,
-      },
-    ],
+    id: '3',
+    title: 'Medical Notes',
+    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
+    time: '3 H',
+    icon: NotesIcon,
+    highlighted: false,
+    date: '2026-08-09',
+  },
+  {
+    id: '6',
+    title: 'Prescription Reminder',
+    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
+    time: '5 H',
+    icon: NotesIcon,
+    highlighted: false,
+    date: '2026-08-09',
+  },
+  {
+    id: '4',
+    title: 'Scheduled Appointment',
+    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    time: '1 D',
+    icon: CalenderIcon,
+    highlighted: false,
+    date: '2026-08-08',
+  },
+  {
+    id: '7',
+    title: 'Lab Report Available',
+    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    time: '1 D',
+    icon: HistoryIcon,
+    highlighted: true,
+    date: '2026-08-08',
+  },
+  {
+    id: '5',
+    title: 'Medical History Update',
+    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    time: '5 D',
+    icon: HistoryIcon,
+    highlighted: false,
+    date: '2026-04-15',
+  },
+  {
+    id: '8',
+    title: 'Follow-up Reminder',
+    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    time: '5 D',
+    icon: CalenderIcon,
+    highlighted: false,
+    date: '2026-04-18',
   },
 ];
+
+
 const Notifications = () => {
+
+  const getNotificationDateLabel = (dateString) => {
+    const notificationDate = new Date(dateString);
+    const today = new Date();
+
+    // Remove time portion
+    notificationDate.setHours(0, 0, 0, 0);
+    today.setHours(0, 0, 0, 0);
+
+    const difference =
+      (today - notificationDate) / (1000 * 60 * 60 * 24);
+
+    if (difference === 0) {
+      return 'Today';
+    }
+
+    if (difference === 1) {
+      return 'Yesterday';
+    }
+
+    return notificationDate.toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'long',
+    });
+  };
+
+  const notificationSections = useMemo(() => {
+    const groupedNotifications = {};
+
+    notificationData.forEach(item => {
+      const sectionTitle = getNotificationDateLabel(item.date);
+
+      if (!groupedNotifications[sectionTitle]) {
+        groupedNotifications[sectionTitle] = [];
+      }
+
+      groupedNotifications[sectionTitle].push(item);
+    });
+
+    return Object.keys(groupedNotifications).map(title => ({
+      title,
+      data: groupedNotifications[title],
+    }));
+  }, []);
+
   const renderNotification = ({ item }) => {
     const Icon = item.icon;
     return (
@@ -150,6 +181,7 @@ const Notifications = () => {
       </Text>
     </View>
   );
+
   return (
     <SafeAreaView style={styles.container}>
       <Header
@@ -169,7 +201,7 @@ const Notifications = () => {
       </View>
       <SectionList
         sections={notificationSections}
-        keyExtractor={(item) => item.id}
+        keyExtractor={item => item.id}
         renderItem={renderNotification}
         renderSectionHeader={renderSectionHeader}
         showsVerticalScrollIndicator={false}
@@ -215,7 +247,7 @@ const styles = StyleSheet.create({
   markContainer: {
     alignItems: 'flex-end',
     paddingHorizontal: moderateScale(20),
-    paddingVertical:verticalScale(10)
+    paddingVertical: verticalScale(10)
   },
   markText: {
     fontFamily: Fonts.medium,
@@ -224,7 +256,7 @@ const styles = StyleSheet.create({
   },
   listContainer: {
     paddingHorizontal: moderateScale(20),
-    paddingBottom: moderateScale(20),
+    paddingBottom: moderateScale(60),
   },
   sectionTitleContainer: {
     alignSelf: 'flex-start',

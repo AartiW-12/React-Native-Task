@@ -18,8 +18,8 @@ const CommonStyles = StyleSheet.create({
     },
     centerContainer: {
         flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+        justifyContent: 'center',
+        alignItems: 'center',
     },
     loadingText: {
         marginTop: verticalScale(12),
@@ -29,29 +29,29 @@ const CommonStyles = StyleSheet.create({
     },
     retryBtnContainer: {
         width: scale(100),
-        height: verticalScale(20)
+        minHeight: verticalScale(20)
     },
     errorText: {
         color: 'red',
         fontSize: moderateScale(16),
         fontFamily: Fonts.medium,
         textAlign: 'center',
-        paddingHorizontal: scale(20),
+        paddingHorizontal: Spacing.xl,
     },
-    emptyList : {
-        justifyContent:'center', 
-        alignSelf:'center',
-        paddingVertical:150, 
-        fontFamily:Fonts.medium, 
-        fontSize:FontSizes.xl, 
-        color:Colors.danger
+    emptyList: {
+        justifyContent: 'center',
+        alignSelf: 'center',
+        paddingVertical: 150,
+        fontFamily: Fonts.medium,
+        fontSize: FontSizes.xl,
+        color: Colors.danger
     },
-    emptyListText : {
-        fontFamily:Fonts.medium,
-        fontSize:FontSizes.md,
-        color:Colors.danger,
-        alignSelf:'center',
-        paddingVertical:Spacing.xxl
+    emptyListText: {
+        fontFamily: Fonts.medium,
+        fontSize: FontSizes.md,
+        color: Colors.danger,
+        alignSelf: 'center',
+        paddingVertical: Spacing.xxl
     }
 })
 

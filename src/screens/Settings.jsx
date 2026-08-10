@@ -157,11 +157,11 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: Colors.backgroundColor,
-        paddingHorizontal: scale(22),
+        paddingHorizontal: Spacing.xl,
     },
 
     list: {
-        marginTop: verticalScale(30),
+        marginTop: Spacing.vxxxl,
     },
 
     optionContainer: {
@@ -199,7 +199,7 @@ const styles = StyleSheet.create({
     deleteAccountModal: {
         backgroundColor: Colors.white,
         borderRadius:Spacing.mxxxl,
-        paddingHorizontal: scale(20),
+        paddingHorizontal: Spacing.xl,
         paddingVertical: verticalScale(20),
         alignItems: 'center',
     },
@@ -209,7 +209,7 @@ const styles = StyleSheet.create({
         color: Colors.primary,
     },
     deleteText: {
-        marginTop: verticalScale(10),
+        marginTop: Spacing.v10,
         fontFamily: Fonts.regular,
         fontSize: moderateScale(12),
         color: Colors.black,

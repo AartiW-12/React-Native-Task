@@ -12,6 +12,7 @@ import Fonts from '../components/style/Fonts'
 import Header from '../components/header/Header'
 import Strings from '../components/constants/Strings'
 import CommonStyles from '../components/constants/CommonStyles'
+import Spacing from '../components/style/Spacing'
 
 function SetPassword() {
 
@@ -59,7 +60,7 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: Colors.screenBackground,
-        paddingHorizontal: scale(20)
+        paddingHorizontal: Spacing.xl
     },
     text: {
         height: verticalScale(50),

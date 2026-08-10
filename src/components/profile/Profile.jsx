@@ -15,6 +15,8 @@ import { updateProfileUser } from '../../redux/auth/authSlice'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { showSnackbar } from '../snackbar/ShowSnackbar'
 import CommonStyles from '../constants/CommonStyles'
+import Strings from '../constants/Strings'
+import Spacing from '../style/Spacing'
 const Profile = () => {
 
     const { user } = useSelector(state => state.auth)
@@ -37,11 +39,19 @@ const Profile = () => {
     }, [user])
 
     const handleUpdateProfile = async () => {
+        const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
         if (!user) {
-            showSnackbar("User Not Found");
+            showSnackbar({ msg: Strings.noUserFound});
             return;
         }
-
+        if (!emailRegex.test(email.trim())) {
+            showSnackbar({ msg: Strings.validEmail });
+            return;
+        }
+        if(Phone.trim().length !== 10 ){
+            showSnackbar({ msg : Strings.validMobNumber})
+            return
+        }
         const updatedData = {
             ...user,
             name,
@@ -146,7 +156,7 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: Colors.screenBackground,
-        paddingHorizontal: scale(22),
+        paddingHorizontal: Spacing.xl,
     },
     settingContainer: {
         flexDirection: 'row',
@@ -160,7 +170,7 @@ const styles = StyleSheet.create({
         backgroundColor: Colors.primary,
         justifyContent: 'center',
         alignItems: 'center',
-        marginLeft: scale(8),
+        marginLeft: Spacing.sm,
     },
     profileImage: {
         width: scale(88),
@@ -177,7 +187,7 @@ const styles = StyleSheet.create({
         color: Colors.black,
     },
     profileContainer: {
-        marginTop: verticalScale(10),
+        marginTop: Spacing.v10,
         width: scale(299)
     },
     label: {
@@ -186,7 +196,7 @@ const styles = StyleSheet.create({
         fontWeight: '500',
         color: Colors.black,
         marginBottom: verticalScale(5),
-        marginTop: verticalScale(10),
+        marginTop: Spacing.v10,
     },
 
     inputBox: {

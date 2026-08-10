@@ -1,46 +1,84 @@
-import React from 'react'
-import { View, Text, StyleSheet, Image, FlatList } from 'react-native'
+import React, { useEffect, useState } from 'react'
+import { View, Text, StyleSheet, Image, FlatList, ActivityIndicator, RefreshControl } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { useNavigation } from '@react-navigation/native'
 import { TouchableOpacity } from 'react-native'
 import Colors from '../components/style/Colors'
-import { moderateScale, scale, verticalScale } from 'react-native-size-matters'
 import FontSizes from '../components/style/FontSize'
 import Fonts from '../components/style/Fonts'
 import Header from '../components/header/Header'
 
 import ChatIcon from '../assets/images/svg/ChatIcon.svg'
 import Spacing from '../components/style/Spacing'
+import CommonStyles from '../components/constants/CommonStyles'
+import Strings from '../components/constants/Strings'
+import Button from '../components/button/Button'
+import { getDoctors } from '../redux/doctors/doctorSlice'
 
 const ChatList = () => {
-    const { doctors } = useSelector(state => state.doctors)
-    const { appointments } = useSelector(state => state.appointments)
+    const {
+        doctors,
+        loading,
+        error
+    } = useSelector(state => state.doctors)
+
+    const dispatch = useDispatch()
+
+    useEffect(() => {
+        getDoctors()
+    }, [dispatch])
 
     const navigation = useNavigation()
 
-    const myDoctors = appointments.reduce((acc, apmnt) => {
-        const doctor = doctors.find(d => d.id === apmnt.doctorId);
+    const [ refreshing, setRefreshing] = useState(false)
 
-        if (!doctor) return acc;
-
-        if (!acc.some(item => item.id === doctor.id)) {
-            acc.push({
-                ...doctor,
-                appointmentStatus: apmnt.status,
-            });
-        }
-
-        return acc;
-    }, []);
-
+    const onRefresh = () => {
+        setRefreshing(true)
+        dispatch(getDoctors())
+        setRefreshing(false)
+    } 
     return (
         <SafeAreaView style={styles.container}>
-            <Header text={'Chat'} backIconColor={Colors.primary}/>
+            <Header text={'Chat'} backIconColor={Colors.primary} />
             <View style={styles.listContainer}>
                 <FlatList
-                    data={myDoctors}
+                    data={doctors}
                     keyExtractor={item => item.id}
+                    refreshControl={
+                        <RefreshControl 
+                            refreshing={refreshing}
+                            onRefresh={onRefresh}
+                        />
+                    }
+                    ListEmptyComponent={
+                        loading ? (
+                            <View style={CommonStyles.centerContainer}>
+                                <ActivityIndicator
+                                    size="large"
+                                    color={Colors.primary}
+                                />
+                                <Text style={styles.loadingText}>{Strings.loadingDoctors}</Text>
+                            </View>
+                        ) 
+                        : error ? (
+                            <View style={CommonStyles.centerContainer}>
+                                <Text style={CommonStyles.errorText}>
+                                    {error}
+                                </Text>
+                                <View style={CommonStyles.retryBtnContainer}>
+                                    <Button
+                                        text={Strings.retry}
+                                        varient="primary"
+                                        onPress={() => dispatch(getDoctors())}
+                                        style={{ marginTop: 20 }}
+                                    />
+                                </View>
+                            </View>
+                        ) : (
+                            <Text style={CommonStyles.emptyList}>{Strings.noDoctorsFound}</Text>
+                        )
+                    }
                     renderItem={({ item }) => (
                         <TouchableOpacity
                             style={styles.card}
@@ -83,7 +121,8 @@ const styles = StyleSheet.create({
 
     listContainer: {
         paddingVertical: Spacing.vmd,
-        marginBottom:verticalScale(80)
+        marginBottom: Spacing.h120,
+        paddingHorizontal: Spacing.sm,
     },
 
     card: {
@@ -93,12 +132,14 @@ const styles = StyleSheet.create({
         padding: Spacing.md,
         marginBottom: Spacing.sm,
         borderRadius: Spacing.mxl,
+        borderWidth: Spacing.p2,
+        borderColor: Colors.primary
     },
 
     avatar: {
         width: Spacing.w60,
         height: Spacing.h60,
-        borderRadius:Spacing.mxxxl,
+        borderRadius: Spacing.mxxxl,
     },
 
     infoContainer: {
@@ -128,5 +169,5 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
     }
-});
+})
 export default ChatList

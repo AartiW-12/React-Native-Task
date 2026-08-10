@@ -1,7 +1,7 @@
 import { View, Text, StyleSheet, Image, TouchableOpacity, FlatList, ActivityIndicator, RefreshControl } from 'react-native'
-import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import React, {  useEffect, useMemo, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux';
-import { useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
+import {  useNavigation, useRoute } from '@react-navigation/native';
 import { scale, verticalScale, moderateScale } from 'react-native-size-matters';
 
 import FilledStar from '../assets/images/svg/FilledStar.svg'
@@ -75,12 +75,12 @@ const Schedule = () => {
   }, [route.params?.fromHome, route.params?.selectedDate]);
 
   const userAppointments = useMemo(() => {
-  if (!user) return [];
+    if (!user) return [];
 
-  return appointments.filter(
-    item => String(item.userId) === String(user.id)
-  );
-}, [appointments, user]);
+    return appointments.filter(
+      item => String(item.userId) === String(user.id)
+    );
+  }, [appointments, user]);
 
   const compltePastAppointments = () => {
     const today = new Date();
@@ -304,13 +304,13 @@ const Schedule = () => {
             </View>
           </View>
         )}
-        {filteredAppointments.length <= 0 && <Text style={CommonStyles.emptyList}>No Records Found</Text>}
         <FlatList
           data={filteredAppointments}
           keyExtractor={item => item.id}
           renderItem={renderItem}
           contentContainerStyle={styles.listContent}
           showsVerticalScrollIndicator={false}
+          ListEmptyComponent={<Text style={CommonStyles.emptyList}>No Records Found</Text>}
           refreshControl={
             <RefreshControl
               refreshing={refreshing}
@@ -330,7 +330,7 @@ const styles = StyleSheet.create({
   },
   appointmentContainer: {
     flex: 1,
-    paddingHorizontal: scale(20),
+    paddingHorizontal: Spacing.xl,
     paddingVertical: verticalScale(10),
     marginBottom: verticalScale(50)
   },
@@ -345,7 +345,7 @@ const styles = StyleSheet.create({
   },
   card: {
     backgroundColor: Colors.socialButtonBackground,
-    borderRadius: moderateScale(18),
+    borderRadius: Spacing.mlg,
     paddingHorizontal: scale(14),
     paddingVertical: verticalScale(10),
     marginBottom: Spacing.vlg,
@@ -368,7 +368,7 @@ const styles = StyleSheet.create({
   },
   infoContainer: {
     flex: 1,
-    marginLeft: scale(12),
+    marginLeft: Spacing.md,
   },
   name: {
     fontSize: FontSizes.lg,
@@ -384,7 +384,7 @@ const styles = StyleSheet.create({
   detailsRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: verticalScale(10),
+    marginTop: Spacing.v10,
     gap: scale(8),
   },
 
@@ -409,11 +409,11 @@ const styles = StyleSheet.create({
   detailsButton: {
     flex: 1,
     height: verticalScale(27),
-    borderRadius: moderateScale(18),
+    borderRadius: Spacing.mlg,
     backgroundColor: Colors.primary,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: scale(8),
+    marginRight: Spacing.sm,
   },
   detailsText: {
     color: Colors.white,
@@ -427,7 +427,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     justifyContent: 'center',
     alignItems: 'center',
-    marginLeft: scale(8),
+    marginLeft: Spacing.sm,
   },
 
   ratingRow: {
@@ -444,7 +444,7 @@ const styles = StyleSheet.create({
     borderRadius: moderateScale(12),
     paddingHorizontal: scale(8),
     paddingVertical: verticalScale(4),
-    marginRight: scale(8),
+    marginRight: Spacing.sm,
   },
   ratingText: {
     marginLeft: scale(4),
@@ -461,11 +461,11 @@ const styles = StyleSheet.create({
   secondaryButton: {
     flex: 1,
     height: verticalScale(27),
-    borderRadius: moderateScale(18),
+    borderRadius: Spacing.mlg,
     backgroundColor: Colors.white,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: scale(8),
+    marginRight: Spacing.sm,
   },
 
   secondaryText: {
@@ -477,15 +477,15 @@ const styles = StyleSheet.create({
   primaryButton: {
     flex: 1,
     height: verticalScale(27),
-    borderRadius: moderateScale(18),
+    borderRadius: Spacing.mlg,
     backgroundColor: Colors.primary,
     justifyContent: 'center',
     alignItems: 'center',
-    marginLeft: scale(8),
+    marginLeft: Spacing.sm,
   },
   primaryButtonFull: {
     height: Spacing.vxxxl,
-    borderRadius: moderateScale(18),
+    borderRadius: Spacing.mlg,
     backgroundColor: Colors.primary,
     justifyContent: 'center',
     alignItems: 'center',

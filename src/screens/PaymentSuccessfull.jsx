@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignSelf: 'center',
         fontFamily: Fonts.semiBold,
-        marginTop: verticalScale(10)
+        marginTop: Spacing.v10
     },
     subTitle: {
         fontSize: FontSizes.xxl,

@@ -45,7 +45,7 @@
     {
       "userId": "12",
       "doctorId": "1",
-      "status": "upcoming",
+      "status": "completed",
       "date": "2026-08-08",
       "time": "09:00 AM",
       "appointmentFor": "self",
@@ -75,7 +75,7 @@
     {
       "userId": "12",
       "doctorId": "1",
-      "status": "upcoming",
+      "status": "completed",
       "date": "2026-08-08",
       "time": "09:30 AM",
       "appointmentFor": "self",
@@ -161,6 +161,156 @@
         "problem": "Gghty"
       },
       "id": "hkzE3JkUNgA"
+    },
+    {
+      "userId": "11",
+      "doctorId": "5",
+      "status": "upcoming",
+      "date": "2026-08-12",
+      "time": "09:00 AM",
+      "appointmentFor": "self",
+      "patientDetails": {
+        "name": "John doe",
+        "age": "22",
+        "gender": "Male",
+        "problem": "Fthj"
+      },
+      "id": "L7_82PGOlTs"
+    },
+    {
+      "userId": "11",
+      "doctorId": "6",
+      "status": "cancelled",
+      "date": "2026-08-12",
+      "time": "09:00 AM",
+      "appointmentFor": "self",
+      "patientDetails": {
+        "name": "John doe",
+        "age": "85",
+        "gender": "Male",
+        "problem": "Vggh"
+      },
+      "id": "pButxbMcWLk"
+    },
+    {
+      "userId": "11",
+      "doctorId": "6",
+      "status": "upcoming",
+      "date": "2026-08-12",
+      "time": "09:30 AM",
+      "appointmentFor": "self",
+      "patientDetails": {
+        "name": "John doe",
+        "age": "2",
+        "gender": "Male",
+        "problem": "Gt"
+      },
+      "id": "1Tx-PSVk1mY"
+    },
+    {
+      "userId": "11",
+      "doctorId": "11",
+      "status": "upcoming",
+      "date": "2026-08-13",
+      "time": "09:00 AM",
+      "appointmentFor": "self",
+      "patientDetails": {
+        "name": "John doe",
+        "age": "22",
+        "gender": "Male",
+        "problem": "Ggk"
+      },
+      "id": "N5ru0lOws2E"
+    },
+    {
+      "userId": "15",
+      "doctorId": "3",
+      "status": "completed",
+      "date": "2026-08-14",
+      "time": "09:00 AM",
+      "appointmentFor": "self",
+      "patientDetails": {
+        "name": "jenny",
+        "age": "22",
+        "gender": "Male",
+        "problem": "Thtdy"
+      },
+      "id": "twhZz5TNr3U"
+    },
+    {
+      "userId": "15",
+      "doctorId": "11",
+      "status": "completed",
+      "date": "2026-08-14",
+      "time": "09:30 AM",
+      "appointmentFor": "self",
+      "patientDetails": {
+        "name": "jenny",
+        "age": "22",
+        "gender": "Male",
+        "problem": "Cugugjh"
+      },
+      "id": "L0gGA28DMWs"
+    },
+    {
+      "userId": "15",
+      "doctorId": "3",
+      "status": "cancelled",
+      "date": "2026-08-13",
+      "time": "09:30 AM",
+      "appointmentFor": "self",
+      "patientDetails": {
+        "name": "jenny",
+        "age": "3",
+        "gender": "Male",
+        "problem": "Yu"
+      },
+      "id": "iHy1mtxBlII"
+    },
+    {
+      "userId": "15",
+      "doctorId": "2",
+      "status": "cancelled",
+      "date": "2026-08-12",
+      "time": "09:30 AM",
+      "appointmentFor": "self",
+      "patientDetails": {
+        "name": "jenny",
+        "age": "5",
+        "gender": "Male",
+        "problem": "Ghj"
+      },
+      "id": "rqRb8cndJK8"
+    },
+    {
+      "userId": "15",
+      "doctorId": "1",
+      "status": "cancelled",
+      "date": "2026-08-21",
+      "time": "09:30 AM",
+      "appointmentFor": "self",
+      "patientDetails": {
+        "name": "jenny",
+        "age": "5",
+        "gender": "Male",
+        "problem": "Dtfgfug"
+      },
+      "id": "KWpjMo0aXD0"
+    },
+    {
+      "userId": "15",
+      "doctorId": "2",
+      "status": "cancelled",
+      "date": "2026-08-12",
+      "time": "09:00 AM",
+      "appointmentFor": "self",
+      "patientDetails": {
+        "name": "jenny",
+        "age": "22",
+        "gender": "Male",
+        "problem": "Hchvgj"
+      },
+      "id": "bPxuE7o6dzY"
     }
   ],
   "reviews": [
@@ -177,6 +327,13 @@
       "review": "Okk",
       "createdAt": "2026-08-07T05:59:39.094Z",
       "id": "Ui24scSiDJI"
+    },
+    {
+      "doctorId": "3",
+      "userId": "15",
+      "review": "Helo",
+      "createdAt": "2026-08-10T06:50:26.468Z",
+      "id": "N9qDqT-n6IA"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

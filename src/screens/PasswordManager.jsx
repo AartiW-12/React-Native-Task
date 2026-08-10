@@ -12,14 +12,12 @@ import Button from '../components/button/Button'
 import Strings from '../components/constants/Strings'
 import { resetPasswordUser } from '../redux/auth/authSlice'
 import { useDispatch, useSelector } from 'react-redux'
-// import { useNavigation } from '@react-navigation/native'
 import { showSnackbar } from '../components/snackbar/ShowSnackbar'
 import CommonStyles from '../components/constants/CommonStyles'
 import Spacing from '../components/style/Spacing'
 
 const PasswordManager = () => {
 
-    // const navigation = useNavigation()
 
     const [currentPass, setCurrentPassword] = useState("")
     const [password, setPassword] = useState("")
@@ -46,6 +44,10 @@ const PasswordManager = () => {
             return;
         }
 
+        if(password.trim().length <6){
+            showSnackbar({ msg:Strings.passwordLength})
+            return
+        }
         const result = await dispatch(
             resetPasswordUser({
                 userId: user.id,
@@ -129,7 +131,7 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: Colors.screenBackground,
-        paddingHorizontal: scale(22),
+        paddingHorizontal: Spacing.xl,
     },
     settingsContainer: {
         paddingHorizontal: scale(10),
@@ -137,7 +139,7 @@ const styles = StyleSheet.create({
         minWidth: scale(300)
     },
     label: {
-        marginTop: verticalScale(10),
+        marginTop: Spacing.v10,
         marginBottom: Spacing.sm,
         fontFamily: Fonts.medium,
         fontSize: moderateScale(20)
