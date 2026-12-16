@@ -36,6 +36,8 @@ function Home() {
     const [selectedDate, setSelectedDate] = useState(today);
 
     const navigation = useNavigation()
+    const dispatch = useDispatch()
+
 
     const { doctors, loading, error } = useSelector(state => state.doctors)
     const { user } = useSelector(state => state.auth)
@@ -49,19 +51,26 @@ function Home() {
         );
     }, [appointments, user]);
 
-    const dispatch = useDispatch()
 
     useEffect(() => {
         dispatch(getDoctors())
         dispatch(fetchAppointments())
     }, [])
 
-    const onRefresh = useCallback(() => {
-        setrefreshing(true)
-        dispatch(getDoctors())
-        dispatch(fetchAppointments())
-        setrefreshing(false)
-    }, [])
+    const onRefresh = useCallback(async () => {
+        setrefreshing(true);
+
+        try {
+            await Promise.all([
+                dispatch(getDoctors()).unwrap(),
+                dispatch(fetchAppointments()).unwrap(),
+            ]);
+        } catch (error) {
+            console.log("Refresh error:", error);
+        } finally {
+            setrefreshing(false);
+        }
+    }, [dispatch]);
 
     const appointmentsWithDoctor = useMemo(() => {
         return userAppointments
@@ -72,14 +81,19 @@ function Home() {
                     doc => String(doc.id) === String(item.doctorId)
                 ),
             }))
-            .sort((a, b) => new Date(a.date) - new Date(b.date));
+            .sort((a, b) => {
+                const dateA = `${a.date} ${a.time}`;
+                const dateB = `${b.date} ${b.time}`;
+
+                return new Date(dateA) - new Date(dateB);
+            });
     }, [userAppointments, doctors]);
 
 
     const appointmentsByDate = useMemo(() => {
         return appointmentsWithDoctor.reduce((acc, appointment) => {
 
-            const date = appointment.date.split("T")[0];
+            const date = String(appointment.date).slice(0, 10);
 
             if (!acc[date]) {
                 acc[date] = [];
@@ -91,6 +105,7 @@ function Home() {
 
         }, {});
     }, [appointmentsWithDoctor]);
+
     const calendarDates = useMemo(() => {
         const start = new Date();
 

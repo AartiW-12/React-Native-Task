@@ -1,9 +1,13 @@
 import axios from "axios";
+import { API_URL } from '@env';
 
-export const mockApi =  axios.create({
-    baseURL:'https://6a5dca6d0ad09982aef77908.mockapi.io/'
-})  
-
-export const jsonServerApi = axios.create({
-  baseURL: "http://192.168.0.177:3001",
+const api = axios.create({
+    baseURL: API_URL,
+    timeout: 15000,
+    headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+    },
 });
+
+export default api;

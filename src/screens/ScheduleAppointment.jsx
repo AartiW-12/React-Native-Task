@@ -69,12 +69,14 @@ const ScheduleAppointment = () => {
     );
     const [selectedSlot, setSelectedSlot] = useState(null);
     const [appointmentFor, setAppointmentFor] = useState('self');
-    const [patientName, setPatientName] = useState(user.name);
-    const [patientAge, setPatientAge] = useState(user.age);
-    const [patientGender, setPatientGender] = useState('Male');
-
+    const [patientName, setPatientName] = useState(user?.name || '');
+    const [patientAge, setPatientAge] = useState(
+        user?.age ? String(user.age) : ''
+    );
+    const [patientGender, setPatientGender] = useState(
+        user?.gender || ''
+    );
     const [problem, setProblem] = useState('');
-
     const baseDate = currentDate
 
     const changeDate = (days) => {
@@ -108,60 +110,68 @@ const ScheduleAppointment = () => {
     }
 
     const handleAppointmentFor = (type) => {
-        setAppointmentFor(type);
+    setAppointmentFor(type);
 
-        if (type === 'self') {
-            setPatientName(user.fullName);
-            setPatientAge(user.age);
-            setPatientGender(user.gender);
-        } else {
-            setPatientName('');
-            setPatientAge('');
-            setPatientGender('');
-        }
-    };
+    if (type === 'self') {
+        setPatientName(user?.name || '');
+        setPatientAge(user?.age ? String(user.age) : '');
+        setPatientGender(user?.gender || '');
+    } else {
+        setPatientName('');
+        setPatientAge('');
+        setPatientGender('');
+    }
+};
 
     const handleBookAppointment = async () => {
-        const selectedTime = slots.find(
-            item => item.id === selectedSlot
-        )?.time;
+    const selectedTime = slots.find(
+        item => String(item.id) === String(selectedSlot)
+    )?.time;
 
-        if (!selectedDate ||!selectedTime ||!appointmentFor ||!patientName.trim() ||!patientAge.trim() ||!patientGender) {
-            showSnackbar({ msg: Strings.fillDetails});
-            return;
-        }
+    if (
+        !selectedDate ||
+        !selectedTime ||
+        !appointmentFor ||
+        !patientName?.trim() ||
+        !patientAge?.trim() ||
+        !patientGender
+    ) {
+        showSnackbar({ msg: Strings.fillDetails });
+        return;
+    }
 
-        try {
-            const appointment = await dispatch(
-                addAppointment({
-                    userId: user.id,
-                    doctorId: doctor.id,
-                    status: "upcoming",
-                    date: selectedDate,
-                    time: selectedTime,
-                    appointmentFor,
-                    patientDetails: {
-                        name: patientName,
-                        age: patientAge,
-                        gender: patientGender,
-                        problem,
-                    },
-                })
-            ).unwrap();
-
-            navigation.navigate("YourAppointment", {
-                appointmentId: appointment.id,
-                doctor,
-                selectedDate,
-                selectedSlot: selectedTime,
+    try {
+        const appointment = await dispatch(
+            addAppointment({
+                userId: user.id,
+                doctorId: doctor.id,
+                status: "upcoming",
+                date: selectedDate,
+                time: selectedTime,
                 appointmentFor,
-                patientDetails: appointment.patientDetails,
-            });
-        } catch (err) {
-            console.log(err);
-            showSnackbar({ msg: Strings.appointmentBookingFailed });
-        }
-    };
+                patientDetails: {
+                    name: patientName.trim(),
+                    age: patientAge.trim(),
+                    gender: patientGender,
+                    problem: problem.trim(),
+                },
+            })
+        ).unwrap();
+
+        navigation.navigate("YourAppointment", {
+            appointmentId: appointment.id,
+            doctor,
+            selectedDate,
+            selectedSlot: selectedTime,
+            appointmentFor,
+            patientDetails: appointment.patientDetails,
+        });
+
+    } catch (err) {
+        console.log("Appointment booking error:", err);
+        showSnackbar({ msg: Strings.appointmentBookingFailed });
+    }
+};
 
     const renderScheduleHeader = () => {
         return (

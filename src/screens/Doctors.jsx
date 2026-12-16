@@ -102,9 +102,14 @@ const Doctors = () => {
         navigation.navigate("DoctorInfo", { doctor, openSchedule: true })
     }
 
-    const handleFavoriteDoctor = (id, fav) => {
-        dispatch(toggleFavorite(id, fav))
-    }
+    const handleFavoriteDoctor = (doctor) => {
+        dispatch(
+            toggleFavorite({
+                id: doctor.id,
+                favorite: doctor.favorite
+            })
+        );
+    };
 
     const filteredDoctors = useMemo(() => {
         switch (activeFilter) {
@@ -123,8 +128,7 @@ const Doctors = () => {
                 return [...doctors]
         }
     }, [activeFilter, doctors])
-
-
+    
     const renderDefaultCard = (item) => (
         <View style={styles.defaultCard}>
             <Image
@@ -145,9 +149,9 @@ const Doctors = () => {
                         />
                     </View>
                     <View style={styles.defaultIconContainer}>
-                        <TouchableOpacity 
+                        <TouchableOpacity
                             style={styles.defaultCardCircleButton}
-                            onPress={() => navigation.navigate("DoctorInfo",{doctor:item , openSchedule:true})}    
+                            onPress={() => navigation.navigate("DoctorInfo", { doctor: item, openSchedule: true })}
                         >
                             <CalenderIcon style={styles.defaultIconStyle} />
                         </TouchableOpacity>
@@ -205,9 +209,9 @@ const Doctors = () => {
                         />
                     </View>
                     <View style={styles.ratingIconContainer}>
-                        <TouchableOpacity 
+                        <TouchableOpacity
                             style={styles.ratingCardCircleButton}
-                            onPress={() => navigation.navigate("DoctorInfo", {doctor:item, openSchedule:true})}    
+                            onPress={() => navigation.navigate("DoctorInfo", { doctor: item, openSchedule: true })}
                         >
                             <CalenderIcon />
                         </TouchableOpacity>
@@ -292,9 +296,9 @@ const Doctors = () => {
                             aliquam quibusdam, eos eaque? Sequi corrupti praesentium harum ducimus.
                         </Text>
                     </View>
-                    <TouchableOpacity 
+                    <TouchableOpacity
                         style={styles.serviceDropdownBtn}
-                        onPress={() => navigation.navigate("DoctorInfo", {doctor:item, openSchedule:false})}    
+                        onPress={() => navigation.navigate("DoctorInfo", { doctor: item, openSchedule: false })}
                     >
                         <Text style={styles.serviceBtnText}>{Strings.lookingDoctors}</Text>
                     </TouchableOpacity>
@@ -517,7 +521,7 @@ const styles = StyleSheet.create({
     },
     sortBtn: {
         width: Spacing.fullWidth,
-        height:Spacing.fullWidth,
+        height: Spacing.fullWidth,
         paddingHorizontal: Spacing.zero,
         paddingVertical: Spacing.zero,
     },
@@ -785,7 +789,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         backgroundColor: Colors.primary,
-        borderRadius:Spacing.mxxl,
+        borderRadius: Spacing.mxxl,
         paddingHorizontal: scale(16),
         paddingVertical: Spacing.vmd,
         marginBottom: verticalScale(14),
@@ -823,10 +827,10 @@ const styles = StyleSheet.create({
     serviceDropdownBtn: {
         backgroundColor: Colors.socialButtonBackground,
         marginHorizontal: scale(10),
-        marginTop:Spacing.vxs,
+        marginTop: Spacing.vxs,
         marginBottom: verticalScale(22),
         padding: moderateScale(10),
-        borderRadius:Spacing.mxl,
+        borderRadius: Spacing.mxl,
     },
     serviceText: {
         fontSize: moderateScale(13),

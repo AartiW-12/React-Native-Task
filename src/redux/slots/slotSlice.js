@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { jsonServerApi } from '../../services/api'
+import api from "../../services/api";
 
 const initialState = {
     slots: [],
@@ -11,13 +11,11 @@ export const fetchSlots = createAsyncThunk(
     "slots/fetchSlots",
     async (_, { rejectWithValue }) => {
         try {
-            const response = await jsonServerApi.get("/timeSlots");
+            const response = await api.get("/timeSlots");
             return response.data;
         } catch (err) {
-            console.log(err.message)
-            rejectWithValue(err.message)
+            return rejectWithValue(err.message);
         }
-
     }
 );
 
@@ -25,11 +23,12 @@ const slotSlice = createSlice({
     name: "slots",
     initialState,
     reducers: {},
-    extraReducers: builder => {
 
+    extraReducers: builder => {
         builder
             .addCase(fetchSlots.pending, state => {
                 state.loading = true;
+                state.error = null;
             })
 
             .addCase(fetchSlots.fulfilled, (state, action) => {
@@ -39,10 +38,9 @@ const slotSlice = createSlice({
 
             .addCase(fetchSlots.rejected, (state, action) => {
                 state.loading = false;
-                state.error = action.error.message;
+                state.error = action.payload;
             });
-
-    }
+    },
 });
 
 export default slotSlice.reducer;

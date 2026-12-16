@@ -35,7 +35,7 @@ import EditIcon from '../assets/images/svg/EditIcon.svg'
 import { useNavigation } from '@react-navigation/native'
 import { useDispatch, useSelector } from 'react-redux'
 import AsyncStorage from '@react-native-async-storage/async-storage'
-import { logout } from '../redux/auth/authSlice'
+import {  logoutUser } from '../redux/auth/authSlice'
 import Button from '../components/button/Button'
 import FontSizes from '../components/style/FontSize'
 
@@ -105,7 +105,7 @@ const MyProfile = () => {
                 await AsyncStorage.removeItem("Token");
                 await AsyncStorage.removeItem("User");
 
-                dispatch(logout());
+                dispatch(logoutUser());
             } catch (error) {
                 console.log("Logout Error:", error);
             }
@@ -221,6 +221,7 @@ const styles = StyleSheet.create({
         flex: 1,
         backgroundColor: Colors.screenBackground,
         paddingHorizontal: Spacing.xl,
+        paddingTop: Spacing.xl
     },
     profileImage: {
         width: scale(88),

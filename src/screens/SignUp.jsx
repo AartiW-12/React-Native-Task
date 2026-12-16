@@ -4,7 +4,7 @@ import { moderateScale, scale, verticalScale } from 'react-native-size-matters'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { useDispatch } from 'react-redux'
-import {signUpUser } from '../redux/auth/authSlice'
+import { signUpUser } from '../redux/auth/authSlice'
 
 import Input from '../components/input/Input'
 import Button from '../components/button/Button'
@@ -30,67 +30,70 @@ function SignUp({ navigation }) {
     const dispatch = useDispatch()
 
     const handleSignUp = async () => {
-    if (!name.trim()) {
-        showSnackbar({ msg: Strings.fullNameValidation });
-        return;
-    }
+        if (!name.trim()) {
+            showSnackbar({ msg: Strings.fullNameValidation });
+            return;
+        }
 
-    if (!email.trim()) {
-        showSnackbar({ msg: Strings.emailValidation });
-        return;
-    }
+        if (!email.trim()) {
+            showSnackbar({ msg: Strings.emailValidation });
+            return;
+        }
 
-    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
-    if (!emailRegex.test(email.trim())) {
-        showSnackbar({ msg: Strings.validEmail });
-        return;
-    }
+        if (!emailRegex.test(email.trim())) {
+            showSnackbar({ msg: Strings.validEmail });
+            return;
+        }
 
-    if (!password.trim()) {
-        showSnackbar({ msg: Strings.enterPassword });
-        return;
-    }
+        if (!password.trim()) {
+            showSnackbar({ msg: Strings.enterPassword });
+            return;
+        }
 
-    if (password.length < 6) {
-        showSnackbar({ msg: Strings.passwordLength });
-        return;
-    }
-    if (!mobileNumber.trim()) {
-        showSnackbar({ msg: Strings.mobileNum });
-        return;
-    }
+        if (password.length < 6) {
+            showSnackbar({ msg: Strings.passwordLength });
+            return;
+        }
+        if (!mobileNumber.trim()) {
+            showSnackbar({ msg: Strings.mobileNum });
+            return;
+        }
 
-    if (mobileNumber.trim().length !== 10) {
-        showSnackbar({ msg: Strings.validMobNumber });
-        return;
-    }
-    if (!dob.trim()) {
-        showSnackbar({ msg: Strings.enterDob });
-        return;
-    }
+        if (mobileNumber.trim().length !== 10) {
+            showSnackbar({ msg: Strings.validMobNumber });
+            return;
+        }
+        if (!dob.trim()) {
+            showSnackbar({ msg: Strings.enterDob });
+            return;
+        }
 
-    const result = await dispatch(
-        signUpUser({
-            name: name.trim(),
-            email: email.trim(),
-            password,
-            mobileNumber,
-            dob,
-            profileImage: "",
-        })
-    );
+        const result = await dispatch(
+            signUpUser({
+                name: name.trim(),
+                email: email.trim(),
+                password,
+                mobileNumber,
+                dob,
+                profileImage: "",
+            })
+        );
 
-    if (signUpUser.fulfilled.match(result)) {
-        showSnackbar({
-            msg: Strings.accountCreated,
-        });
-    } else {
-        showSnackbar({
-            msg: result.payload,
-        });
-    }
-};
+        if (signUpUser.fulfilled.match(result)) {
+            showSnackbar({
+                msg: Strings.accountCreated,
+            });
+
+            // navigation.navigate("Login");
+
+        } else {
+            showSnackbar({
+                msg: result.payload || "Signup failed",
+            });
+        }
+    };
 
     // array of icons
     const icons = [

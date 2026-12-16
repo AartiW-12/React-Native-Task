@@ -140,3 +140,45 @@ flipper.log
 
 # Watchman
 .watchmanconfig
+
+
+# =====================================
+# Backend database protection
+# =====================================
+
+# Real database files - never upload
+backend/db.json
+backend/database.json
+backend/*.sqlite
+backend/*.sqlite3
+backend/*.db
+
+# Backup database files
+backend/*.bak
+backend/*.backup
+backend/*.old
+
+# Environment variables and secrets
+backend/.env
+backend/.env.*
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Allow example database for deployment
+!backend/db.example.json
+
+
+# Root-level database protection
+/database.json
+/db.json
+
+# Backend database protection
+/backend/db.json
+/backend/database.json
+
+# Allow dummy database
+!/backend/db.example.json
