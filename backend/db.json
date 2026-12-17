@@ -1,0 +1,596 @@
+{
+  "users": [
+    {
+      "name": "abc",
+      "email": "abc@abc.com",
+      "password": "123456",
+      "mobileNumber": "9999999999",
+      "dob": "11/11/2000",
+      "profileImage": "",
+      "id": "0OkpfPYqh-U"
+    }
+  ],
+  "doctors": [
+    {
+      "id": "1",
+      "name": "Dr. Sarah Johnson",
+      "gender": "female",
+      "specialization": "Cardiologist",
+      "qualification": "MBBS, MD Cardiology, DM Cardiology",
+      "experience": 12,
+      "rating": 4.9,
+      "comments": 185,
+      "favorite": true,
+      "avatar": "https://randomuser.me/api/portraits/women/44.jpg",
+      "about": "Experienced cardiologist specializing in heart health, blood pressure management and preventive cardiac care.",
+      "consultationFee": 800,
+      "hospital": "Heart Care Hospital",
+      "address": "Baner, Pune, Maharashtra",
+      "languages": [
+        "English",
+        "Hindi",
+        "Marathi"
+      ],
+      "services": [
+        "Heart Checkup",
+        "ECG Consultation",
+        "Blood Pressure Management"
+      ],
+      "availableDays": [
+        "Monday",
+        "Tuesday",
+        "Thursday",
+        "Saturday"
+      ],
+      "availableTime": "09:00 AM - 04:00 PM"
+    },
+    {
+      "id": "2",
+      "name": "Dr. Michael Anderson",
+      "gender": "male",
+      "specialization": "Dermatologist",
+      "qualification": "MBBS, MD Dermatology",
+      "experience": 9,
+      "rating": 4.8,
+      "comments": 96,
+      "favorite": false,
+      "avatar": "https://randomuser.me/api/portraits/men/32.jpg",
+      "about": "Specialist in skin diseases, acne treatment, hair care and cosmetic dermatology.",
+      "consultationFee": 600,
+      "hospital": "Skin Care Clinic",
+      "address": "Aundh, Pune, Maharashtra",
+      "languages": [
+        "English",
+        "Hindi"
+      ],
+      "services": [
+        "Skin Consultation",
+        "Acne Treatment",
+        "Hair Treatment"
+      ],
+      "availableDays": [
+        "Monday",
+        "Wednesday",
+        "Thursday",
+        "Saturday"
+      ],
+      "availableTime": "10:00 AM - 04:00 PM"
+    },
+    {
+      "id": "3",
+      "name": "Dr. Emily Williams",
+      "gender": "female",
+      "specialization": "Pediatrician",
+      "qualification": "MBBS, MD Pediatrics",
+      "experience": 10,
+      "rating": 4.9,
+      "comments": 154,
+      "favorite": true,
+      "avatar": "https://randomuser.me/api/portraits/women/68.jpg",
+      "about": "Dedicated pediatrician providing child healthcare, vaccinations and newborn care.",
+      "consultationFee": 700,
+      "hospital": "Little Stars Hospital",
+      "address": "Wakad, Pune, Maharashtra",
+      "languages": [
+        "English",
+        "Hindi",
+        "Marathi"
+      ],
+      "services": [
+        "Child Checkup",
+        "Vaccination",
+        "Newborn Care"
+      ],
+      "availableDays": [
+        "Monday",
+        "Tuesday",
+        "Thursday",
+        "Friday"
+      ],
+      "availableTime": "09:30 AM - 03:00 PM"
+    },
+    {
+      "id": "4",
+      "name": "Dr. James Wilson",
+      "gender": "male",
+      "specialization": "Orthopedic",
+      "qualification": "MBBS, MS Orthopedics",
+      "experience": 15,
+      "rating": 5,
+      "comments": 210,
+      "favorite": false,
+      "avatar": "https://randomuser.me/api/portraits/men/46.jpg",
+      "about": "Orthopedic specialist focusing on bone health, joint pain, sports injuries and fracture management.",
+      "consultationFee": 900,
+      "hospital": "Bone And Joint Hospital",
+      "address": "Hinjewadi, Pune, Maharashtra",
+      "languages": [
+        "English",
+        "Hindi"
+      ],
+      "services": [
+        "Bone Checkup",
+        "Joint Treatment",
+        "Fracture Consultation"
+      ],
+      "availableDays": [
+        "Tuesday",
+        "Wednesday",
+        "Friday",
+        "Saturday"
+      ],
+      "availableTime": "11:00 AM - 05:00 PM"
+    },
+    {
+      "id": "5",
+      "name": "Dr. Olivia Brown",
+      "gender": "female",
+      "specialization": "Gynecologist",
+      "qualification": "MBBS, MS Obstetrics and Gynecology",
+      "experience": 11,
+      "rating": 4.7,
+      "comments": 112,
+      "favorite": false,
+      "avatar": "https://randomuser.me/api/portraits/women/50.jpg",
+      "about": "Experienced gynecologist providing women's healthcare, pregnancy care and reproductive health consultations.",
+      "consultationFee": 850,
+      "hospital": "Women's Wellness Center",
+      "address": "Pimple Saudagar, Pune, Maharashtra",
+      "languages": [
+        "English",
+        "Hindi",
+        "Marathi"
+      ],
+      "services": [
+        "Pregnancy Checkup",
+        "Women's Health",
+        "Ultrasound Consultation"
+      ],
+      "availableDays": [
+        "Monday",
+        "Wednesday",
+        "Thursday",
+        "Saturday"
+      ],
+      "availableTime": "09:00 AM - 01:00 PM"
+    },
+    {
+      "id": "6",
+      "name": "Dr. David Miller",
+      "gender": "male",
+      "specialization": "Neurologist",
+      "qualification": "MBBS, DM Neurology",
+      "experience": 14,
+      "rating": 4.9,
+      "comments": 180,
+      "favorite": true,
+      "avatar": "https://randomuser.me/api/portraits/men/52.jpg",
+      "about": "Neurologist specializing in migraine, headaches, nerve disorders and neurological conditions.",
+      "consultationFee": 1000,
+      "hospital": "Neuro Care Hospital",
+      "address": "Shivajinagar, Pune, Maharashtra",
+      "languages": [
+        "English",
+        "Hindi"
+      ],
+      "services": [
+        "Neurological Checkup",
+        "Migraine Consultation",
+        "Nerve Examination"
+      ],
+      "availableDays": [
+        "Monday",
+        "Tuesday",
+        "Thursday",
+        "Friday"
+      ],
+      "availableTime": "10:00 AM - 03:00 PM"
+    },
+    {
+      "id": "7",
+      "name": "Dr. Sophia Martinez",
+      "gender": "female",
+      "specialization": "Dentist",
+      "qualification": "BDS, MDS",
+      "experience": 8,
+      "rating": 4.6,
+      "comments": 87,
+      "favorite": false,
+      "avatar": "https://randomuser.me/api/portraits/women/65.jpg",
+      "about": "Dental specialist providing preventive dental care, teeth cleaning and cosmetic dentistry.",
+      "consultationFee": 500,
+      "hospital": "Smile Dental Clinic",
+      "address": "Kothrud, Pune, Maharashtra",
+      "languages": [
+        "English",
+        "Hindi"
+      ],
+      "services": [
+        "Dental Checkup",
+        "Teeth Cleaning",
+        "Root Canal Consultation"
+      ],
+      "availableDays": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Saturday"
+      ],
+      "availableTime": "09:00 AM - 06:00 PM"
+    },
+    {
+      "id": "8",
+      "name": "Dr. Robert Taylor",
+      "gender": "male",
+      "specialization": "General Physician",
+      "qualification": "MBBS, MD General Medicine",
+      "experience": 18,
+      "rating": 4.8,
+      "comments": 240,
+      "favorite": true,
+      "avatar": "https://randomuser.me/api/portraits/men/75.jpg",
+      "about": "General physician providing routine health checkups, fever treatment and preventive healthcare.",
+      "consultationFee": 400,
+      "hospital": "Health First Clinic",
+      "address": "Pimpri, Pune, Maharashtra",
+      "languages": [
+        "English",
+        "Hindi",
+        "Marathi"
+      ],
+      "services": [
+        "General Checkup",
+        "Fever Treatment",
+        "Health Consultation"
+      ],
+      "availableDays": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "availableTime": "08:00 AM - 01:00 PM"
+    },
+    {
+      "id": "9",
+      "name": "Dr. Isabella Davis",
+      "gender": "female",
+      "specialization": "Ophthalmologist",
+      "qualification": "MBBS, MS Ophthalmology",
+      "experience": 13,
+      "rating": 4.9,
+      "comments": 167,
+      "favorite": false,
+      "avatar": "https://randomuser.me/api/portraits/women/33.jpg",
+      "about": "Eye specialist focusing on vision correction, eye infections and comprehensive eye examinations.",
+      "consultationFee": 750,
+      "hospital": "Vision Eye Hospital",
+      "address": "Viman Nagar, Pune, Maharashtra",
+      "languages": [
+        "English",
+        "Hindi"
+      ],
+      "services": [
+        "Eye Checkup",
+        "Vision Testing",
+        "Eye Infection Treatment"
+      ],
+      "availableDays": [
+        "Monday",
+        "Wednesday",
+        "Friday",
+        "Saturday"
+      ],
+      "availableTime": "10:00 AM - 04:00 PM"
+    },
+    {
+      "id": "10",
+      "name": "Dr. Daniel Thomas",
+      "gender": "male",
+      "specialization": "Psychiatrist",
+      "qualification": "MBBS, MD Psychiatry",
+      "experience": 10,
+      "rating": 4.7,
+      "comments": 102,
+      "favorite": false,
+      "avatar": "https://randomuser.me/api/portraits/men/41.jpg",
+      "about": "Mental health specialist providing consultations for stress, anxiety, sleep and emotional wellbeing.",
+      "consultationFee": 900,
+      "hospital": "Mind Wellness Clinic",
+      "address": "Koregaon Park, Pune, Maharashtra",
+      "languages": [
+        "English",
+        "Hindi"
+      ],
+      "services": [
+        "Mental Health Consultation",
+        "Stress Management",
+        "Sleep Consultation"
+      ],
+      "availableDays": [
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Saturday"
+      ],
+      "availableTime": "11:00 AM - 05:00 PM"
+    },
+    {
+      "id": "11",
+      "name": "Dr. Ava Wilson",
+      "gender": "female",
+      "specialization": "ENT Specialist",
+      "qualification": "MBBS, MS ENT",
+      "experience": 7,
+      "rating": 4.5,
+      "comments": 75,
+      "favorite": false,
+      "avatar": "https://randomuser.me/api/portraits/women/21.jpg",
+      "about": "ENT specialist treating ear infections, sinus problems, throat conditions and hearing disorders.",
+      "consultationFee": 650,
+      "hospital": "ENT Care Center",
+      "address": "Nigdi, Pune, Maharashtra",
+      "languages": [
+        "English",
+        "Hindi",
+        "Marathi"
+      ],
+      "services": [
+        "Ear Checkup",
+        "Sinus Consultation",
+        "Throat Examination"
+      ],
+      "availableDays": [
+        "Monday",
+        "Tuesday",
+        "Thursday",
+        "Friday"
+      ],
+      "availableTime": "09:30 AM - 02:30 PM"
+    },
+    {
+      "id": "12",
+      "name": "Dr. William Moore",
+      "gender": "male",
+      "specialization": "Urologist",
+      "qualification": "MBBS, MS, MCh Urology",
+      "experience": 16,
+      "rating": 4.8,
+      "comments": 145,
+      "favorite": true,
+      "avatar": "https://randomuser.me/api/portraits/men/60.jpg",
+      "about": "Urology specialist focusing on urinary health, kidney stones and men's health consultations.",
+      "consultationFee": 950,
+      "hospital": "Advanced Urology Center",
+      "address": "Deccan, Pune, Maharashtra",
+      "languages": [
+        "English",
+        "Hindi"
+      ],
+      "services": [
+        "Urology Consultation",
+        "Kidney Stone Consultation",
+        "Urinary Health Checkup"
+      ],
+      "availableDays": [
+        "Monday",
+        "Wednesday",
+        "Thursday",
+        "Saturday"
+      ],
+      "availableTime": "10:00 AM - 04:00 PM"
+    },
+    {
+      "id": "13",
+      "name": "Dr. Mia Anderson",
+      "gender": "female",
+      "specialization": "Nutritionist",
+      "qualification": "BSc Nutrition, MSc Clinical Nutrition",
+      "experience": 6,
+      "rating": 4.6,
+      "comments": 91,
+      "favorite": false,
+      "avatar": "https://randomuser.me/api/portraits/women/29.jpg",
+      "about": "Nutrition expert providing personalized diet plans, weight management and healthy lifestyle guidance.",
+      "consultationFee": 450,
+      "hospital": "Healthy Life Center",
+      "address": "Kharadi, Pune, Maharashtra",
+      "languages": [
+        "English",
+        "Hindi"
+      ],
+      "services": [
+        "Diet Consultation",
+        "Weight Management",
+        "Nutrition Assessment"
+      ],
+      "availableDays": [
+        "Monday",
+        "Tuesday",
+        "Friday",
+        "Saturday"
+      ],
+      "availableTime": "09:00 AM - 03:00 PM"
+    },
+    {
+      "id": "14",
+      "name": "Dr. Ethan Clark",
+      "gender": "male",
+      "specialization": "Pulmonologist",
+      "qualification": "MBBS, MD Pulmonary Medicine",
+      "experience": 12,
+      "rating": 4.9,
+      "comments": 132,
+      "favorite": false,
+      "avatar": "https://randomuser.me/api/portraits/men/22.jpg",
+      "about": "Respiratory specialist providing care for asthma, breathing difficulties and lung conditions.",
+      "consultationFee": 800,
+      "hospital": "Lung Health Hospital",
+      "address": "Wakad, Pune, Maharashtra",
+      "languages": [
+        "English",
+        "Hindi",
+        "Marathi"
+      ],
+      "services": [
+        "Respiratory Checkup",
+        "Asthma Consultation",
+        "Lung Health Assessment"
+      ],
+      "availableDays": [
+        "Tuesday",
+        "Wednesday",
+        "Friday",
+        "Saturday"
+      ],
+      "availableTime": "10:00 AM - 04:00 PM"
+    },
+    {
+      "id": "15",
+      "name": "Dr. Grace Thomas",
+      "gender": "female",
+      "specialization": "Endocrinologist",
+      "qualification": "MBBS, MD Endocrinology",
+      "experience": 9,
+      "rating": 4.8,
+      "comments": 118,
+      "favorite": true,
+      "avatar": "https://randomuser.me/api/portraits/women/56.jpg",
+      "about": "Endocrinology specialist focusing on diabetes, thyroid disorders and hormonal health.",
+      "consultationFee": 850,
+      "hospital": "Diabetes And Thyroid Clinic",
+      "address": "Bavdhan, Pune, Maharashtra",
+      "languages": [
+        "English",
+        "Hindi"
+      ],
+      "services": [
+        "Diabetes Consultation",
+        "Thyroid Checkup",
+        "Hormonal Health Consultation"
+      ],
+      "availableDays": [
+        "Monday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "availableTime": "09:00 AM - 02:00 PM"
+    }
+  ],
+  "timeSlots": [
+    {
+      "id": "1",
+      "time": "09:00 AM",
+      "isAvailable": true
+    },
+    {
+      "id": "2",
+      "time": "09:30 AM",
+      "isAvailable": true
+    },
+    {
+      "id": "3",
+      "time": "10:00 AM",
+      "isAvailable": true
+    },
+    {
+      "id": "4",
+      "time": "10:30 AM",
+      "isAvailable": true
+    },
+    {
+      "id": "5",
+      "time": "11:00 AM",
+      "isAvailable": true
+    },
+    {
+      "id": "6",
+      "time": "11:30 AM",
+      "isAvailable": true
+    },
+    {
+      "id": "7",
+      "time": "12:00 PM",
+      "isAvailable": true
+    },
+    {
+      "id": "8",
+      "time": "12:30 PM",
+      "isAvailable": true
+    },
+    {
+      "id": "9",
+      "time": "01:00 PM",
+      "isAvailable": true
+    },
+    {
+      "id": "10",
+      "time": "01:30 PM",
+      "isAvailable": true
+    }
+  ],
+  "appointments": [
+    {
+      "userId": "0OkpfPYqh-U",
+      "doctorId": "1",
+      "status": "upcoming",
+      "date": "2026-12-17",
+      "time": "09:00 AM",
+      "appointmentFor": "self",
+      "patientDetails": {
+        "name": "abc",
+        "age": "12",
+        "gender": "Female",
+        "problem": "dfghj"
+      },
+      "id": 1
+    },
+    {
+      "userId": "0OkpfPYqh-U",
+      "doctorId": "1",
+      "status": "upcoming",
+      "date": "2026-12-17",
+      "time": "09:30 AM",
+      "appointmentFor": "self",
+      "patientDetails": {
+        "name": "abc",
+        "age": "89",
+        "gender": "Female",
+        "problem": "kjhgf"
+      },
+      "id": 2
+    }
+  ],
+  "reviews": [
+    {
+      "doctorId": "1",
+      "userId": "0OkpfPYqh-U",
+      "review": "Fgvhjkl;",
+      "createdAt": "2026-12-16T09:14:50.419Z",
+      "id": 1
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
